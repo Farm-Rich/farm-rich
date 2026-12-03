@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js & Frontend build / typecheck artifacts
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Backend build & compiled output
+dist/
+coverage/
+.nyc_output/
+
+# Environment variables & secrets (keep *.example templates)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Local databases & Prisma dev artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+
+# Logs & runtime files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pids/
+*.pid
+*.seed
+
+# Testing & tooling caches
+.turbo/
+.cache/
+.vercel/
+playwright-report/
+test-results/
+
+# Local prototype HTML
+farm_rich_complete_storefront_customer_portal_app.html
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

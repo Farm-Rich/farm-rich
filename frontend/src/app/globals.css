@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --farm-forest: #123524;
+  --farm-deep: #0D2818;
+  --farm-emerald: #1F5E3B;
+  --farm-sage: #4A8B64;
+  --farm-cream: #FAF9F5;
+  --farm-mist: #EEF4F0;
+  --farm-border: #E3E8E4;
+  --farm-charcoal: #18201C;
+  --farm-slate: #5A6860;
+  --farm-terracotta: #C84B31;
+  --farm-terracotta-tint: #FDF2EF;
+  --farm-turmeric: #D98A2B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--farm-cream);
+    color: var(--farm-charcoal);
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--farm-emerald);
+    outline-offset: 2px;
+  }
+
+  aside :where(a, button, [tabindex]):focus-visible {
+    outline-color: var(--farm-turmeric);
+  }
+}
+
+/* Locked Brand Gradients & Glassmorphism */
+.bg-farm-hero {
+  background: linear-gradient(135deg, #0D2818 0%, #123524 45%, #1E4D35 100%);
+}
+
+.bg-farm-cta {
+  background: linear-gradient(180deg, #1F5E3B 0%, #123524 100%);
+}
+
+.bg-farm-cta:hover:not(:disabled) {
+  background: linear-gradient(180deg, #266F47 0%, #16402B 100%);
+}
+
+.bg-farm-cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.bg-farm-glow {
+  background: radial-gradient(
+    circle at 70% 30%,
+    rgba(74, 139, 100, 0.14) 0%,
+    rgba(217, 138, 43, 0.06) 45%,
+    rgba(250, 249, 245, 0) 75%
+  );
+}
+
+.glass-nav {
+  background: rgba(250, 249, 245, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes farm-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.farm-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: farm-marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.farm-marquee-wrapper:hover .farm-marquee-track,
+.farm-marquee-wrapper:focus-within .farm-marquee-track,
+.farm-marquee-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .farm-marquee-track {
+    animation: none;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
