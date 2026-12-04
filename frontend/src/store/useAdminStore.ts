@@ -1124,6 +1124,67 @@ export const useAdminStore = create<AdminStoreState>()(
     }),
     {
       name: "farm-rich-admin-ops-v1",
+      merge: (persistedState, currentState) => {
+        const persisted = (persistedState || {}) as Partial<AdminStoreState>;
+        const localBoxById = new Map(CURATED_BOXES.map((b) => [b.id, b]));
+        const localItemById = new Map(INDIVIDUAL_ITEMS.map((i) => [i.id, i]));
+
+        const isExternalSeed = (url?: string) =>
+          Boolean(
+            url &&
+              (url.startsWith("https://images.unsplash.com/") ||
+                url.startsWith("https://placehold.co/"))
+          );
+
+        const migratedBoxes = persisted.boxes
+          ? persisted.boxes.map((box) => {
+              const seed = localBoxById.get(box.id);
+              const nextImage = isExternalSeed(box.imageUrl)
+                ? seed?.imageUrl || "/images/produce-default.jpg"
+                : box.imageUrl;
+              const nextFallback = isExternalSeed(box.fallbackImageUrl)
+                ? "/images/produce-default.jpg"
+                : box.fallbackImageUrl;
+              const nextGallery = box.galleryImages?.map((img) =>
+                isExternalSeed(img) ? nextImage : img
+              );
+              return {
+                ...box,
+                imageUrl: nextImage,
+                fallbackImageUrl: nextFallback,
+                galleryImages: nextGallery,
+              };
+            })
+          : currentState.boxes;
+
+        const migratedProduce = persisted.produceItems
+          ? persisted.produceItems.map((item) => {
+              const seed = localItemById.get(item.id);
+              const nextImage = isExternalSeed(item.imageUrl)
+                ? seed?.imageUrl || "/images/produce-default.jpg"
+                : item.imageUrl;
+              const nextFallback = isExternalSeed(item.fallbackImageUrl)
+                ? "/images/produce-default.jpg"
+                : item.fallbackImageUrl;
+              const nextGallery = item.galleryImages?.map((img) =>
+                isExternalSeed(img) ? nextImage : img
+              );
+              return {
+                ...item,
+                imageUrl: nextImage,
+                fallbackImageUrl: nextFallback,
+                galleryImages: nextGallery,
+              };
+            })
+          : currentState.produceItems;
+
+        return {
+          ...currentState,
+          ...persisted,
+          boxes: migratedBoxes,
+          produceItems: migratedProduce,
+        };
+      },
       partialize: (state) => ({
         staff: state.staff,
         isAuthenticated: state.isAuthenticated,

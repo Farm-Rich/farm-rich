@@ -26,10 +26,8 @@ import { ImagePickerField } from "@/components/admin/ImagePickerField";
 
 type CatalogueTab = "BOXES" | "PRODUCE";
 
-const DEFAULT_BOX_IMAGE =
-  "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85";
-const DEFAULT_PRODUCE_IMAGE =
-  "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=85";
+const DEFAULT_BOX_IMAGE = "/images/produce-default.jpg";
+const DEFAULT_PRODUCE_IMAGE = "/images/produce-default.jpg";
 
 function formatStockLabel(status: StockStatus): string {
   if (status === "OUT_OF_STOCK") return "Out of stock";
@@ -199,8 +197,7 @@ export default function AdminCataloguePage() {
         contents,
         imageUrl: primaryImage,
         galleryImages,
-        fallbackImageUrl:
-          "https://placehold.co/800x600/EEF4F0/123524?text=Farm+Rich+Box",
+        fallbackImageUrl: "/images/produce-default.jpg",
       });
       showToast(`Added Box ${boxCode.trim().toUpperCase()} to catalogue.`);
     }
@@ -275,8 +272,7 @@ export default function AdminCataloguePage() {
         stockStatus: prodStatus,
         imageUrl: primaryImage,
         galleryImages,
-        fallbackImageUrl:
-          "https://placehold.co/600x450/EEF4F0/123524?text=Farm+Rich+Produce",
+        fallbackImageUrl: "/images/produce-default.jpg",
       });
       showToast(`Added "${prodName.trim()}" to catalogue.`);
     }

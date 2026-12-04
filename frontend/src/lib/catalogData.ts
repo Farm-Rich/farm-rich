@@ -158,10 +158,8 @@ export const CURATED_BOXES: CuratedBox[] = [
     badgeStyle: null,
     weeklyPriceKobo: 1450000,
     monthlyPriceKobo: 5336000,
-    imageUrl:
-      "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=900&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/800x600/123524/FAF9F5?text=Leafy+Greens+Bundle+FM1",
+    imageUrl: "/images/box-fm1-leafy-greens.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
     description:
       "Freshly harvested indigenous Nigerian leafy greens for rich traditional soups and healthy family meals.",
     contents: [
@@ -182,10 +180,8 @@ export const CURATED_BOXES: CuratedBox[] = [
     badgeStyle: "turmeric",
     weeklyPriceKobo: 1800000,
     monthlyPriceKobo: 6624000,
-    imageUrl:
-      "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/800x600/1F5E3B/FAF9F5?text=Salad+Stew+%26+Stir-Fry+FM2",
+    imageUrl: "/images/box-fm2-salad-stew.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
     description:
       "Everyday Abuja kitchen staples: crunchy salad vegetables, vibrant bell peppers, and ripe stew tomatoes.",
     contents: [
@@ -206,10 +202,8 @@ export const CURATED_BOXES: CuratedBox[] = [
     badgeStyle: "emerald",
     weeklyPriceKobo: 2250000,
     monthlyPriceKobo: 8280000,
-    imageUrl:
-      "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=900&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/800x600/123524/FAF9F5?text=Prep+Veggies+%26+Fruit+Combo",
+    imageUrl: "/images/box-fm3-prep-fruit.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
     description:
       "Hygienically washed, chopped, and sealed soup greens paired with sweet ripe Nigerian fruits.",
     contents: [
@@ -230,10 +224,8 @@ export const CURATED_BOXES: CuratedBox[] = [
     badgeStyle: null,
     weeklyPriceKobo: 2600000,
     monthlyPriceKobo: 9568000,
-    imageUrl:
-      "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=900&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/800x600/1F5E3B/FAF9F5?text=One-Soup+Wonder+Essentials",
+    imageUrl: "/images/box-fm4-soup-essentials.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
     description:
       "Complete dry pantry and protein soup pack so you can cook rich Nigerian soups without market stress.",
     contents: [
@@ -256,10 +248,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 350000,
     stockStatus: "IN_STOCK",
     statusLabel: "In Stock for Sat Cycle",
-    imageUrl:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Chopped+Ugu+500g",
+    imageUrl: "/images/item-chopped-ugu.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
   {
     id: "prod-pineapple",
@@ -269,10 +259,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 480000,
     stockStatus: "IN_STOCK",
     statusLabel: "In Stock for Sat Cycle",
-    imageUrl:
-      "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Pineapple+%26+Banana+2kg",
+    imageUrl: "/images/item-pineapple-banana.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
   {
     id: "prod-stew",
@@ -282,10 +270,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 520000,
     stockStatus: "IN_STOCK",
     statusLabel: "In Stock for Sat Cycle",
-    imageUrl:
-      "https://images.unsplash.com/photo-1588165171080-c89acfa5ee83?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Tatashe+%26+Atarodo+2.5kg",
+    imageUrl: "/images/item-stew-base.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
   {
     id: "prod-egusi",
@@ -295,10 +281,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 650000,
     stockStatus: "LIMITED",
     statusLabel: "Limited Harvest",
-    imageUrl:
-      "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Ground+Egusi+%26+Crayfish",
+    imageUrl: "/images/item-egusi-crayfish.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
   {
     id: "prod-cucumber",
@@ -308,10 +292,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 320000,
     stockStatus: "IN_STOCK",
     statusLabel: "In Stock for Sat Cycle",
-    imageUrl:
-      "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Garden+Egg+%26+Cucumber",
+    imageUrl: "/images/item-garden-egg-cucumber.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
   {
     id: "prod-suya",
@@ -321,10 +303,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 280000,
     stockStatus: "IN_STOCK",
     statusLabel: "In Stock for Sat Cycle",
-    imageUrl:
-      "https://images.unsplash.com/photo-1532336414038-cf19250c5757?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Suya+Spice+%26+Pepper+Soup",
+    imageUrl: "/images/item-suya-spice.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
   {
     id: "prod-tigernut",
@@ -334,10 +314,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 450000,
     stockStatus: "LIMITED",
     statusLabel: "Limited Harvest",
-    imageUrl:
-      "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Tiger+Nuts+%26+Dates+1kg",
+    imageUrl: "/images/item-tigernut-dates.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
   {
     id: "prod-avocado",
@@ -347,10 +325,8 @@ export const INDIVIDUAL_ITEMS: IndividualProduceItem[] = [
     priceKobo: 420000,
     stockStatus: "OUT_OF_STOCK",
     statusLabel: "Out of Stock for This Cycle",
-    imageUrl:
-      "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=700&q=85",
-    fallbackImageUrl:
-      "https://placehold.co/600x450/EEF4F0/123524?text=Avocado+%26+Mango+Pack",
+    imageUrl: "/images/item-avocado-mango.jpg",
+    fallbackImageUrl: "/images/produce-default.jpg",
   },
 ];
 

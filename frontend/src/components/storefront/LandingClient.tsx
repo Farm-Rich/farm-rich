@@ -169,8 +169,8 @@ export function LandingClient({
               <div className="rounded-3xl bg-farm-cream p-4 sm:p-5 text-farm-charcoal shadow-hero-card border border-white/20 relative z-10">
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-farm-mist">
                   <FallbackImage
-                    src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=1000&q=85"
-                    fallbackSrc="https://placehold.co/800x600/123524/FAF9F5?text=Farm+Rich+Abuja+Fresh+Harvest"
+                    src="/images/hero-harvest.jpg"
+                    fallbackSrc="/images/produce-default.jpg"
                     alt="Fresh ripe red tomatoes, tatashe bell peppers, scotch bonnet and Nigerian leafy greens"
                     priority
                     sizes="(max-width: 1024px) 100vw, 42vw"
