@@ -8,7 +8,10 @@ import {
   type CustomerOrder,
   type SavedAddress,
 } from "@/lib/catalogData";
-import type { SubstitutionPreference } from "@/lib/validators";
+import type {
+  FulfilmentStatus,
+  SubstitutionPreference,
+} from "@/lib/validators";
 import { isBeforeCutoffWAT } from "@/lib/format";
 
 export interface CustomerEmailPreferences {
@@ -54,6 +57,18 @@ interface AuthStoreState {
     emailPreferences?: CustomerEmailPreferences;
   }) => void;
   addOrder: (order: CustomerOrder) => void;
+  adminUpdateFulfilmentStatus: (
+    orderId: string,
+    instanceId: string,
+    status: FulfilmentStatus
+  ) => void;
+  adminAssignRiderToInstance: (
+    orderId: string,
+    instanceId: string,
+    riderName: string
+  ) => void;
+  adminAssignRiderToZoneBatch: (zoneName: string, riderName: string) => number;
+  adminDispatchZoneBatchOut: (zoneName: string) => number;
   updateFulfilmentBeforeCutoff: (
     orderId: string,
     instanceId: string,
@@ -139,6 +154,77 @@ export const useAuthStore = create<AuthStoreState>()(
       },
 
       addOrder: (order) => set({ orders: [order, ...get().orders] }),
+
+      adminUpdateFulfilmentStatus: (orderId, instanceId, status) =>
+        set((state) => ({
+          orders: state.orders.map((ord) =>
+            ord.id !== orderId
+              ? ord
+              : {
+                  ...ord,
+                  fulfilmentInstances: ord.fulfilmentInstances.map((inst) =>
+                    inst.id !== instanceId ? inst : { ...inst, status }
+                  ),
+                }
+          ),
+        })),
+
+      adminAssignRiderToInstance: (orderId, instanceId, riderName) =>
+        set((state) => ({
+          orders: state.orders.map((ord) =>
+            ord.id !== orderId
+              ? ord
+              : {
+                  ...ord,
+                  fulfilmentInstances: ord.fulfilmentInstances.map((inst) =>
+                    inst.id !== instanceId ? inst : { ...inst, riderName }
+                  ),
+                }
+          ),
+        })),
+
+      adminAssignRiderToZoneBatch: (zoneName, riderName) => {
+        let updated = 0;
+        set((state) => ({
+          orders: state.orders.map((ord) => ({
+            ...ord,
+            fulfilmentInstances: ord.fulfilmentInstances.map((inst) => {
+              const isEligible =
+                inst.zoneName === zoneName &&
+                (inst.status === "PACKED" ||
+                  inst.status === "LOCKED_FOR_PROCUREMENT" ||
+                  inst.status === "SCHEDULED") &&
+                inst.weekNumber === 1;
+              if (!isEligible) return inst;
+              updated += 1;
+              return { ...inst, riderName };
+            }),
+          })),
+        }));
+        return updated;
+      },
+
+      adminDispatchZoneBatchOut: (zoneName) => {
+        let updated = 0;
+        set((state) => ({
+          orders: state.orders.map((ord) => ({
+            ...ord,
+            fulfilmentInstances: ord.fulfilmentInstances.map((inst) => {
+              const isEligible =
+                inst.zoneName === zoneName &&
+                inst.weekNumber === 1 &&
+                Boolean(inst.riderName) &&
+                (inst.status === "PACKED" ||
+                  inst.status === "LOCKED_FOR_PROCUREMENT" ||
+                  inst.status === "SCHEDULED");
+              if (!isEligible) return inst;
+              updated += 1;
+              return { ...inst, status: "OUT_FOR_DELIVERY" };
+            }),
+          })),
+        }));
+        return updated;
+      },
 
       updateFulfilmentBeforeCutoff: (orderId, instanceId, patch) => {
         const orders = get().orders;

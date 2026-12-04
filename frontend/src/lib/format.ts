@@ -26,6 +26,33 @@ export function formatKoboToNaira(amountKobo: number): string {
 }
 
 /**
+ * Formats raw user numeric input with live comma separators (e.g., "18500" -> "18,500").
+ */
+export function formatNairaInput(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (!digits) return "";
+  const normalized = digits.replace(/^0+(?=\d)/, "");
+  return Number(normalized).toLocaleString("en-NG");
+}
+
+/**
+ * Converts integer Kobo into a comma-formatted Naira input string (e.g., 1850000 -> "18,500").
+ */
+export function formatKoboToNairaInput(amountKobo: number): string {
+  const wholeNaira = Math.max(0, Math.round(amountKobo / 100));
+  return wholeNaira.toLocaleString("en-NG");
+}
+
+/**
+ * Parses a comma-formatted Naira input string strictly into integer Kobo (e.g., "18,500" -> 1850000).
+ */
+export function parseNairaInputToKobo(formatted: string): number {
+  const digits = formatted.replace(/\D/g, "");
+  if (!digits) return 0;
+  return Number.parseInt(digits, 10) * 100;
+}
+
+/**
  * Computes the next Thursday 18:00:00 WAT (Africa/Lagos, UTC+1) cutoff Date in UTC epoch time.
  */
 export function getNextThursdayCutoffWAT(referenceDate: Date = new Date()): Date {

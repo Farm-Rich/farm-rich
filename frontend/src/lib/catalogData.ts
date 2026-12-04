@@ -17,6 +17,7 @@ export interface CuratedBox {
   weeklyPriceKobo: number;
   monthlyPriceKobo: number;
   imageUrl: string;
+  galleryImages?: string[];
   fallbackImageUrl: string;
   description: string;
   contents: string[];
@@ -35,6 +36,7 @@ export interface IndividualProduceItem {
   stockStatus: StockStatus;
   statusLabel: string;
   imageUrl: string;
+  galleryImages?: string[];
   fallbackImageUrl: string;
 }
 

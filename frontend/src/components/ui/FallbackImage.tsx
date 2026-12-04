@@ -39,7 +39,11 @@ export function FallbackImage({
       fill
       sizes={sizes}
       priority={priority}
-      unoptimized={usingFallback}
+      unoptimized={
+        usingFallback ||
+        imgSrc.startsWith("data:") ||
+        imgSrc.startsWith("blob:")
+      }
       className={className}
       onError={() => {
         if (!usingFallback && imgSrc !== fallbackSrc) {
