@@ -1,6 +1,6 @@
 # Farm Rich Frontend
 
-Next.js 15 (App Router) + TypeScript (Strict Mode) + Tailwind CSS web application powering the **Farm Rich Food Mart** public storefront, standalone checkout receipt, authentication flow, and logged-in subscriber dashboard.
+Next.js 15 (App Router) + TypeScript (Strict Mode) + Tailwind CSS web application powering the **Farm Rich Food Mart** public storefront, standalone checkout receipt, authentication flow, logged-in subscriber dashboard, and RBAC Admin & Operations Console.
 
 ---
 
@@ -36,6 +36,17 @@ Next.js 15 (App Router) + TypeScript (Strict Mode) + Tailwind CSS web applicatio
 
 > Legacy `/account/*` routes redirect cleanly to their `/dashboard/*` equivalents.
 
+### Admin & Operations Console (`src/app/admin/`)
+- `/admin/login` : Standalone RBAC staff login (`Super Admin`, `Ops Manager`, `Packer`, `Dispatcher`).
+- `/admin` : Role-aware Operations Overview with live Abuja slot utilization, active cycle drops, and reconciled inflow summary.
+- `/admin/orders` : Searchable order ledger with `?ref=` deep-links, focus-trapped Order Detail drawer, confirmation-gated weekly fulfilment status edits, and partial refund logging.
+- `/admin/picking-packing` : Consolidated Market Shopping List (with 2-step reset guard) and interactive printable Packing Slips with explicit **Edit Packing** mode and automatic order-packed sync.
+- `/admin/dispatch` : Abuja zone batch dispatch with persisted rider fleet CRUD, workload counts, 2-step batch dispatch, and explicit **Edit Status -> Confirm** per drop.
+- `/admin/payments` : Cash inflow statement, Paystack vs Flutterwave settlement split, CSV export, `?ref=` deep-links, and focus-trapped settlement-slip drawer for confirming transfers, flagging/resolving issues, and logging partial refunds.
+- `/admin/catalogue` : Curated box (`FM1` to `FM4`) and individual produce CRUD with device multi-image picker (`ImagePickerField`), live comma-formatted Naira pricing, and stock management.
+- `/admin/logistics` : Thursday 6:00 PM WAT governance rule, Delivery Windows & Capacity Caps CRUD, and Abuja Launch Zones CRUD.
+- `/admin/reports` : Reconciled gross/net revenue ledger, gateway split, product demand summary, partial refund audit trail, and CSV export.
+
 ---
 
 ## Directory Layout
@@ -45,6 +56,7 @@ frontend/src/
 ├── app/
 │   ├── (storefront)/            # Public storefront routes wrapped in StorefrontShell
 │   ├── (portal)/                # Standalone /login, /dashboard/*, and /account/* redirects
+│   ├── admin/                   # Standalone /admin/login and RBAC /admin/(console)/* pages
 │   ├── order-confirmation/      # Standalone printable receipt route
 │   ├── globals.css              # Design tokens, focus rings, reduced-motion, print styles
 │   ├── layout.tsx               # Root layout with Fraunces & Plus Jakarta Sans
@@ -53,17 +65,19 @@ frontend/src/
 │   ├── storefront/              # Navbar, Footer, CountdownBar, CartDrawer, Landing, Catalogue
 │   ├── checkout/                # CheckoutClient, AbujaZoneSelector, GiftRecipientCard, PaymentSheet, Receipt
 │   ├── portal/                  # DashboardShell, SubscriptionProgressCard, FulfilmentInstanceRow
+│   ├── admin/                   # AdminShell, ConsolidatedPickingTable, PackingSlipPrintView, RiderAssignModal, ImagePickerField
 │   └── ui/                      # Button, Badge, Input, Modal, FallbackImage, ToastBanner
 ├── lib/
 │   ├── api.ts                   # Typed /api/v1 HTTP client
 │   ├── catalogData.ts           # Typed Abuja catalogue, zones, slots, and FAQs (integer Kobo)
-│   ├── format.ts                # Kobo-to-Naira formatting, WAT cut-off countdown, phone normalizer
+│   ├── format.ts                # Kobo-to-Naira formatting, live comma Naira inputs, WAT cut-off countdown, phone normalizer
 │   ├── serverData.ts            # Server Component data loaders with graceful fallback
 │   ├── useModalLock.ts          # Scroll lock, focus trap, Escape handling, and focus restoration
 │   └── validators.ts            # Zod schemas for checkout, auth, and addresses
 └── store/
     ├── useCartStore.ts          # Persisted Harvest Basket (integer Kobo subtotal/savings math)
-    └── useAuthStore.ts          # Persisted customer session, orders, addresses, and preferences
+    ├── useAuthStore.ts          # Persisted customer session, orders, addresses, and preferences
+    └── useAdminStore.ts         # Persisted RBAC staff console, ops orders, riders, payments, catalogue, and logistics
 ```
 
 ---

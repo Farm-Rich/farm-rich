@@ -44,7 +44,7 @@ farm-rich/
 | **Standalone Receipt (`/order-confirmation/[orderRef]`)** | Ready | Printable paper-style receipt with copyable reference and locked price summary |
 | **Standalone Auth (`/login`)** | Ready | Sign in, create account, password reset, and `?redirect=` return flow |
 | **Subscriber Dashboard (`/dashboard/*`)** | Ready | Collapsible sidebar, Overview, Weekly Deliveries, Order History, Saved Addresses, Profile & Preferences |
-| **Admin & Operations Console (`/admin/*`)** | Planned | Dispatch sheets, Abuja slot capacity caps, and catalogue management |
+| **Admin & Operations Console (`/admin/*`)** | Ready | RBAC console (`Super Admin`, `Ops Manager`, `Packer`, `Dispatcher`) with Overview, Orders, Picking & Packing slips, Dispatch & Rider fleet, Payments reconciliation, Catalogue CRUD, Abuja Logistics caps, and Reports |
 | **Backend API (`backend/`)** | Planned | Express + TypeScript + Prisma + PostgreSQL modular monolith |
 
 ---

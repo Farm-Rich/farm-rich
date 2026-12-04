@@ -38,6 +38,8 @@ export default function AdminOverviewPage() {
   const opsOrders = useAdminStore((s) => s.opsOrders);
   const slots = useAdminStore((s) => s.slots);
   const refundLogs = useAdminStore((s) => s.refundLogs);
+  const paymentExceptions = useAdminStore((s) => s.paymentExceptions);
+  const paymentOverrides = useAdminStore((s) => s.paymentOverrides);
   const customerOrders = useAuthStore((s) => s.orders);
 
   const role = staff?.role || "SUPER_ADMIN";
@@ -47,15 +49,59 @@ export default function AdminOverviewPage() {
   const canManageLogistics = canRoleAccessRoute(role, "/admin/logistics");
 
   const allOrders = [...customerOrders, ...opsOrders];
-  const paidOrders = allOrders.filter((o) => o.status === "PAID");
-  const totalRevenueKobo = paidOrders.reduce(
-    (sum, ord) => sum + ord.totalPaidKobo,
-    0
+  const paidOrders = allOrders.filter((o) => {
+    const overrideStatus = paymentOverrides[o.orderRef]?.status;
+    if (overrideStatus) return overrideStatus === "CONFIRMED";
+    return o.status === "PAID";
+  });
+  const confirmedExceptions = paymentExceptions.filter(
+    (exc) => exc.status === "CONFIRMED"
   );
-  const totalRefundedKobo = refundLogs.reduce(
-    (sum, r) => sum + r.amountKobo,
-    0
+  const confirmedRefs = new Set([
+    ...paidOrders.map((o) => o.orderRef),
+    ...confirmedExceptions.map((e) => e.orderRef),
+  ]);
+  const grossConfirmedKobo =
+    paidOrders.reduce((sum, ord) => sum + ord.totalPaidKobo, 0) +
+    confirmedExceptions.reduce((sum, exc) => sum + exc.amountKobo, 0);
+  const refundedOnConfirmedKobo = refundLogs
+    .filter((r) => confirmedRefs.has(r.orderRef))
+    .reduce((sum, r) => sum + r.amountKobo, 0);
+  const netConfirmedRevenueKobo = Math.max(
+    0,
+    grossConfirmedKobo - refundedOnConfirmedKobo
   );
+
+  const attentionRefs = new Set<string>();
+  for (const ord of allOrders) {
+    const eff =
+      paymentOverrides[ord.orderRef]?.status ||
+      (ord.status === "PAID"
+        ? "CONFIRMED"
+        : ord.status === "REFUNDED"
+          ? "REFUNDED"
+          : ord.status === "CANCELLED"
+            ? "FAILED"
+            : "PENDING_VERIFICATION");
+    if (
+      eff === "PENDING_VERIFICATION" ||
+      eff === "DISPUTED" ||
+      eff === "FAILED"
+    ) {
+      attentionRefs.add(ord.orderRef);
+    }
+  }
+  for (const exc of paymentExceptions) {
+    if (
+      exc.status === "PENDING_VERIFICATION" ||
+      exc.status === "DISPUTED" ||
+      exc.status === "FAILED"
+    ) {
+      attentionRefs.add(exc.orderRef);
+    }
+  }
+  const paymentAttentionCount = attentionRefs.size;
+
   const activeFourWeekCount = paidOrders.filter(
     (o) => o.planType === "FOUR_WEEK_MONTHLY"
   ).length;
@@ -161,8 +207,8 @@ export default function AdminOverviewPage() {
       </section>
 
       {/* Single Hairline-Divided KPI Ledger (Financials Hidden for Packer/Dispatcher) */}
-      <section className="rounded-2xl bg-white border border-farm-border divide-y sm:divide-y-0 sm:divide-x divide-farm-border grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="p-5">
+      <section className="rounded-2xl overflow-hidden border border-farm-border bg-farm-border gap-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Confirmed cycle orders
           </span>
@@ -175,21 +221,36 @@ export default function AdminOverviewPage() {
         </div>
 
         {isManager ? (
-          <div className="p-5">
-            <span className="text-xs font-medium text-farm-slate block">
-              Confirmed revenue
+          <Link
+            href="/admin/payments"
+            className="bg-white p-5 hover:bg-farm-cream/55 transition-colors block group"
+          >
+            <span className="text-xs font-medium text-farm-slate flex items-center justify-between gap-2">
+              <span>Confirmed inflow</span>
+              <ChevronRight
+                className="w-3.5 h-3.5 text-farm-emerald shrink-0"
+                aria-hidden="true"
+              />
             </span>
-            <p className="font-serif text-2xl font-bold text-farm-forest tabular-nums mt-1">
-              {formatKoboToNaira(totalRevenueKobo)}
+            <p className="font-serif text-2xl font-bold text-farm-forest tabular-nums mt-1 group-hover:text-farm-emerald transition-colors">
+              {formatKoboToNaira(netConfirmedRevenueKobo)}
             </p>
-            <span className="text-xs text-farm-slate mt-0.5 block">
-              {totalRefundedKobo > 0
-                ? `${formatKoboToNaira(totalRefundedKobo)} partial refunds logged`
-                : "Zero refunds logged"}
+            <span
+              className={`text-xs mt-0.5 block ${
+                paymentAttentionCount > 0
+                  ? "text-farm-terracotta font-semibold"
+                  : "text-farm-slate"
+              }`}
+            >
+              {paymentAttentionCount > 0
+                ? `${paymentAttentionCount} payment item${paymentAttentionCount === 1 ? "" : "s"} need review`
+                : refundedOnConfirmedKobo > 0
+                  ? `${formatKoboToNaira(refundedOnConfirmedKobo)} refunded`
+                  : "All payments reconciled"}
             </span>
-          </div>
+          </Link>
         ) : role === "PACKER" ? (
-          <div className="p-5">
+          <div className="bg-white p-5">
             <span className="text-xs font-medium text-farm-slate block">
               Awaiting packing
             </span>
@@ -201,7 +262,7 @@ export default function AdminOverviewPage() {
             </span>
           </div>
         ) : (
-          <div className="p-5">
+          <div className="bg-white p-5">
             <span className="text-xs font-medium text-farm-slate block">
               Active dispatch queue
             </span>
@@ -214,7 +275,7 @@ export default function AdminOverviewPage() {
           </div>
         )}
 
-        <div className="p-5">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Active 4-week plans
           </span>
@@ -226,7 +287,7 @@ export default function AdminOverviewPage() {
           </span>
         </div>
 
-        <div className="p-5">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Cycle prep progress
           </span>

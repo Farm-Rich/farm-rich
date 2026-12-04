@@ -98,14 +98,14 @@ const INITIAL_PAYMENT_EXCEPTIONS: PaymentRecord[] = [
     status: "PENDING_VERIFICATION",
     webhookVerified: false,
     issueSummary:
-      "NIP bank transfer initiated; awaiting Paystack webhook settlement confirmation.",
+      "Bank transfer initiated; awaiting Paystack settlement confirmation.",
     createdAt: new Date(Date.now() - 1000 * 60 * 38).toISOString(),
     auditTrail: [
       {
         id: "aud-9406-1",
         action: "Checkout Initiated",
-        note: "Paystack dedicated transfer account generated for Wuse II Saturday box.",
-        actor: "Paystack Webhook Listener",
+        note: "Paystack transfer account generated for Wuse II Saturday box.",
+        actor: "Paystack Auto-Verify",
         createdAt: new Date(Date.now() - 1000 * 60 * 38).toISOString(),
       },
     ],
@@ -130,8 +130,8 @@ const INITIAL_PAYMENT_EXCEPTIONS: PaymentRecord[] = [
       {
         id: "aud-9407-1",
         action: "Gateway Declined",
-        note: "Flutterwave returned status failed: 3DS OTP timeout.",
-        actor: "Flutterwave Webhook Listener",
+        note: "Flutterwave returned status failed: bank OTP timed out.",
+        actor: "Flutterwave Auto-Verify",
         createdAt: new Date(Date.now() - 1000 * 60 * 115).toISOString(),
       },
     ],

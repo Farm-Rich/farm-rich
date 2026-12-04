@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Check, Printer, RotateCcw } from "lucide-react";
 import type { CustomerOrder } from "@/lib/catalogData";
 import { useAdminStore } from "@/store/useAdminStore";
@@ -20,6 +21,7 @@ export function ConsolidatedPickingTable({
   const pickedKeys = useAdminStore((s) => s.pickedKeys);
   const togglePickedKey = useAdminStore((s) => s.togglePickedKey);
   const clearPickedKeys = useAdminStore((s) => s.clearPickedKeys);
+  const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
   const map = new Map<string, AggregatedPickRow>();
 
@@ -102,21 +104,42 @@ export function ConsolidatedPickingTable({
           </p>
         </div>
 
-        <div className="no-print flex items-center gap-2 shrink-0">
-          {pickedCount > 0 && (
-            <button
-              type="button"
-              onClick={clearPickedKeys}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-farm-cream border border-farm-border text-xs font-semibold text-farm-slate hover:text-farm-forest"
-            >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset ticks</span>
-            </button>
-          )}
+        <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+          {pickedCount > 0 &&
+            (confirmResetOpen ? (
+              <div className="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearPickedKeys();
+                    setConfirmResetOpen(false);
+                  }}
+                  className="min-h-[44px] px-3.5 py-2 rounded-xl bg-farm-terracotta text-white text-xs font-bold cursor-pointer"
+                >
+                  Confirm Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmResetOpen(false)}
+                  className="min-h-[44px] px-3 py-2 rounded-xl text-xs font-semibold text-farm-slate hover:text-farm-forest cursor-pointer"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmResetOpen(true)}
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-farm-cream border border-farm-border text-xs font-semibold text-farm-slate hover:text-farm-forest cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Reset ticks</span>
+              </button>
+            ))}
           <button
             type="button"
             onClick={() => window.print()}
-            className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-farm-forest text-white text-xs font-bold"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-farm-forest text-white text-xs font-bold cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5 text-farm-turmeric" aria-hidden="true" />
             <span>Print shopping list</span>

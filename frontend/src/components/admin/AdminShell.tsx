@@ -233,19 +233,35 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       ).length,
     0
   );
-  const paymentAttentionCount =
-    paymentExceptions.filter(
-      (p) =>
-        p.status === "PENDING_VERIFICATION" ||
-        p.status === "DISPUTED" ||
-        p.status === "FAILED"
-    ).length +
-    Object.values(paymentOverrides).filter(
-      (o) =>
-        o.status === "PENDING_VERIFICATION" ||
-        o.status === "DISPUTED" ||
-        o.status === "FAILED"
-    ).length;
+  const attentionRefs = new Set<string>();
+  for (const ord of [...customerOrders, ...opsOrders]) {
+    const eff =
+      paymentOverrides[ord.orderRef]?.status ||
+      (ord.status === "PAID"
+        ? "CONFIRMED"
+        : ord.status === "REFUNDED"
+          ? "REFUNDED"
+          : ord.status === "CANCELLED"
+            ? "FAILED"
+            : "PENDING_VERIFICATION");
+    if (
+      eff === "PENDING_VERIFICATION" ||
+      eff === "DISPUTED" ||
+      eff === "FAILED"
+    ) {
+      attentionRefs.add(ord.orderRef);
+    }
+  }
+  for (const exc of paymentExceptions) {
+    if (
+      exc.status === "PENDING_VERIFICATION" ||
+      exc.status === "DISPUTED" ||
+      exc.status === "FAILED"
+    ) {
+      attentionRefs.add(exc.orderRef);
+    }
+  }
+  const paymentAttentionCount = attentionRefs.size;
   const heading = getAdminHeading(pathname);
   const hasAccess = canRoleAccessRoute(activeStaff.role, pathname);
 

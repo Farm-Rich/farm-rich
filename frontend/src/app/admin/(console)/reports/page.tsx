@@ -11,33 +11,67 @@ import { useCartStore } from "@/store/useCartStore";
 export default function AdminReportsPage() {
   const opsOrders = useAdminStore((s) => s.opsOrders);
   const refundLogs = useAdminStore((s) => s.refundLogs);
+  const paymentExceptions = useAdminStore((s) => s.paymentExceptions);
+  const paymentOverrides = useAdminStore((s) => s.paymentOverrides);
   const customerOrders = useAuthStore((s) => s.orders);
   const showToast = useCartStore((s) => s.showToast);
 
   const paidOrders = useMemo(
     () =>
-      [...customerOrders, ...opsOrders].filter((ord) => ord.status === "PAID"),
-    [customerOrders, opsOrders]
+      [...customerOrders, ...opsOrders].filter((ord) => {
+        const overrideStatus = paymentOverrides[ord.orderRef]?.status;
+        if (overrideStatus) return overrideStatus === "CONFIRMED";
+        return ord.status === "PAID";
+      }),
+    [customerOrders, opsOrders, paymentOverrides]
   );
 
-  const grossRevenueKobo = paidOrders.reduce(
-    (sum, o) => sum + o.totalPaidKobo,
-    0
+  const confirmedExceptions = useMemo(
+    () => paymentExceptions.filter((exc) => exc.status === "CONFIRMED"),
+    [paymentExceptions]
   );
+
+  const grossRevenueKobo =
+    paidOrders.reduce((sum, o) => sum + o.totalPaidKobo, 0) +
+    confirmedExceptions.reduce((sum, e) => sum + e.amountKobo, 0);
   const deliveryFeesKobo = paidOrders.reduce(
     (sum, o) => sum + o.deliveryFeeKobo,
     0
   );
   const discountsKobo = paidOrders.reduce((sum, o) => sum + o.discountKobo, 0);
-  const refundedKobo = refundLogs.reduce((sum, r) => sum + r.amountKobo, 0);
-  const netRevenueKobo = Math.max(0, grossRevenueKobo - refundedKobo);
+  const partialRefundedKobo = refundLogs.reduce(
+    (sum, r) => sum + r.amountKobo,
+    0
+  );
+  const confirmedRefs = new Set([
+    ...paidOrders.map((o) => o.orderRef),
+    ...confirmedExceptions.map((e) => e.orderRef),
+  ]);
+  const refundedOnConfirmedKobo = refundLogs
+    .filter((r) => confirmedRefs.has(r.orderRef))
+    .reduce((sum, r) => sum + r.amountKobo, 0);
+  const netRevenueKobo = Math.max(0, grossRevenueKobo - refundedOnConfirmedKobo);
 
-  const paystackKobo = paidOrders
-    .filter((o) => o.gateway === "PAYSTACK")
-    .reduce((sum, o) => sum + o.totalPaidKobo, 0);
-  const flutterwaveKobo = paidOrders
-    .filter((o) => o.gateway === "FLUTTERWAVE")
-    .reduce((sum, o) => sum + o.totalPaidKobo, 0);
+  const paystackKobo =
+    paidOrders
+      .filter((o) => o.gateway === "PAYSTACK")
+      .reduce((sum, o) => sum + o.totalPaidKobo, 0) +
+    confirmedExceptions
+      .filter((e) => e.gateway === "PAYSTACK")
+      .reduce((sum, e) => sum + e.amountKobo, 0);
+  const flutterwaveKobo =
+    paidOrders
+      .filter((o) => o.gateway === "FLUTTERWAVE")
+      .reduce((sum, o) => sum + o.totalPaidKobo, 0) +
+    confirmedExceptions
+      .filter((e) => e.gateway === "FLUTTERWAVE")
+      .reduce((sum, e) => sum + e.amountKobo, 0);
+  const paystackCount =
+    paidOrders.filter((o) => o.gateway === "PAYSTACK").length +
+    confirmedExceptions.filter((e) => e.gateway === "PAYSTACK").length;
+  const flutterwaveCount =
+    paidOrders.filter((o) => o.gateway === "FLUTTERWAVE").length +
+    confirmedExceptions.filter((e) => e.gateway === "FLUTTERWAVE").length;
 
   const productDemand = useMemo(() => {
     const map = new Map<
@@ -123,8 +157,8 @@ export default function AdminReportsPage() {
       </div>
 
       {/* Financial Ledger */}
-      <section className="rounded-2xl bg-white border border-farm-border divide-y sm:divide-y-0 sm:divide-x divide-farm-border grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="p-5">
+      <section className="rounded-2xl overflow-hidden border border-farm-border bg-farm-border gap-px grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Gross paid revenue
           </span>
@@ -132,11 +166,12 @@ export default function AdminReportsPage() {
             {formatKoboToNaira(grossRevenueKobo)}
           </p>
           <span className="text-xs text-farm-slate mt-0.5 block">
-            Across {paidOrders.length} paid orders
+            Across {paidOrders.length + confirmedExceptions.length} confirmed
+            payments
           </span>
         </div>
 
-        <div className="p-5">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Net revenue (after refunds)
           </span>
@@ -144,11 +179,11 @@ export default function AdminReportsPage() {
             {formatKoboToNaira(netRevenueKobo)}
           </p>
           <span className="text-xs text-farm-slate mt-0.5 block">
-            {formatKoboToNaira(refundedKobo)} refunded
+            {formatKoboToNaira(partialRefundedKobo)} partial refunds logged
           </span>
         </div>
 
-        <div className="p-5">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Abuja delivery fees
           </span>
@@ -160,7 +195,7 @@ export default function AdminReportsPage() {
           </span>
         </div>
 
-        <div className="p-5">
+        <div className="bg-white p-5">
           <span className="text-xs font-medium text-farm-slate block">
             4-week discounts granted
           </span>
@@ -184,8 +219,8 @@ export default function AdminReportsPage() {
               <div>
                 <p className="font-bold text-farm-forest">Paystack</p>
                 <p className="text-xs text-farm-slate">
-                  {paidOrders.filter((o) => o.gateway === "PAYSTACK").length}{" "}
-                  verified transactions
+                  {paystackCount} verified transaction
+                  {paystackCount === 1 ? "" : "s"}
                 </p>
               </div>
               <span className="font-serif text-xl font-bold text-farm-forest tabular-nums">
@@ -197,8 +232,8 @@ export default function AdminReportsPage() {
               <div>
                 <p className="font-bold text-farm-forest">Flutterwave</p>
                 <p className="text-xs text-farm-slate">
-                  {paidOrders.filter((o) => o.gateway === "FLUTTERWAVE").length}{" "}
-                  verified transactions
+                  {flutterwaveCount} verified transaction
+                  {flutterwaveCount === 1 ? "" : "s"}
                 </p>
               </div>
               <span className="font-serif text-xl font-bold text-farm-forest tabular-nums">
@@ -256,17 +291,17 @@ export default function AdminReportsPage() {
             <span>Logged Partial Refunds ({refundLogs.length})</span>
           </h2>
           <Link
-            href="/admin/orders"
+            href="/admin/payments"
             className="text-xs font-bold text-farm-emerald hover:underline"
           >
-            Log from Orders
+            Open Payments
           </Link>
         </div>
 
         {refundLogs.length === 0 ? (
           <div className="p-6 text-xs sm:text-sm text-farm-slate">
             No partial refunds recorded for this cycle. Any unavailable-item
-            refunds logged from the Orders drawer appear here automatically.
+            refunds logged from Orders or Payments appear here automatically.
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -286,7 +321,7 @@ export default function AdminReportsPage() {
                   <tr key={log.id}>
                     <td className="py-3 px-4 font-bold text-farm-forest tabular-nums">
                       <Link
-                        href={`/admin/orders?ref=${encodeURIComponent(log.orderRef)}`}
+                        href={`/admin/payments?ref=${encodeURIComponent(log.orderRef)}`}
                         className="hover:underline"
                       >
                         #{log.orderRef}

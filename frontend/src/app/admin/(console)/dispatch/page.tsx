@@ -394,8 +394,8 @@ export default function AdminDispatchPage() {
   return (
     <div className="space-y-5">
       {/* Compact Dispatch Progress Ledger + Fleet Management CTA */}
-      <section className="rounded-2xl bg-white border border-farm-border divide-y sm:divide-y-0 sm:divide-x divide-farm-border grid grid-cols-2 lg:grid-cols-4">
-        <div className="p-4 sm:p-5">
+      <section className="rounded-2xl overflow-hidden border border-farm-border bg-farm-border gap-px grid grid-cols-2 lg:grid-cols-4">
+        <div className="bg-white p-4 sm:p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Cycle drops
           </span>
@@ -403,7 +403,7 @@ export default function AdminDispatchPage() {
             {counts.ALL}
           </p>
         </div>
-        <div className="p-4 sm:p-5">
+        <div className="bg-white p-4 sm:p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Unassigned
           </span>
@@ -411,7 +411,7 @@ export default function AdminDispatchPage() {
             {counts.UNASSIGNED}
           </p>
         </div>
-        <div className="p-4 sm:p-5">
+        <div className="bg-white p-4 sm:p-5">
           <span className="text-xs font-medium text-farm-slate block">
             Out for delivery
           </span>
@@ -419,7 +419,7 @@ export default function AdminDispatchPage() {
             {counts.OUT_FOR_DELIVERY}
           </p>
         </div>
-        <div className="p-4 sm:p-5 flex items-center justify-between gap-2">
+        <div className="bg-white p-4 sm:p-5 flex items-center justify-between gap-2">
           <div>
             <span className="text-xs font-medium text-farm-slate block">
               Delivered
