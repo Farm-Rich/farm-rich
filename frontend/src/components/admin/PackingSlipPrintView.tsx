@@ -185,7 +185,7 @@ export function PackingSlipPrintView({ orders }: { orders: CustomerOrder[] }) {
                 <div className="flex items-start justify-between gap-3 pb-3.5 border-b border-dashed border-farm-border">
                   <div>
                     <p className="text-xs font-semibold text-farm-emerald">
-                      Farm Rich Food Mart, Abuja
+                      Farm Rich Food Mart
                     </p>
                     <h2 className="font-serif text-xl font-bold text-farm-forest tabular-nums">
                       Packing Slip #{ord.orderRef}

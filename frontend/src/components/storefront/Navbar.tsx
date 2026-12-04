@@ -36,6 +36,11 @@ const NAV_LINKS = [
     label: "Abuja Zones",
     match: () => false,
   },
+  {
+    href: "/contact",
+    label: "Contact",
+    match: (p: string) => p.startsWith("/contact"),
+  },
 ];
 
 export function Navbar() {
@@ -120,7 +125,7 @@ export function Navbar() {
               Farm Rich
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-farm-slate font-semibold block mt-1">
-              Abuja Food Mart
+              Food Mart
             </span>
           </div>
         </Link>
@@ -128,7 +133,7 @@ export function Navbar() {
         {/* Desktop Navigation Links */}
         <nav
           aria-label="Main navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-farm-charcoal"
+          className="hidden md:flex items-center md:gap-5 lg:gap-7 text-sm font-medium text-farm-charcoal"
         >
           {NAV_LINKS.map((link) => {
             const active = link.match(pathname);
@@ -139,8 +144,8 @@ export function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className={
                   active
-                    ? "text-farm-forest font-bold border-b-2 border-farm-emerald py-1 transition-colors"
-                    : "hover:text-farm-emerald py-1 transition-colors"
+                    ? "text-farm-forest font-bold border-b-2 border-farm-emerald py-1 whitespace-nowrap transition-colors"
+                    : "hover:text-farm-emerald py-1 whitespace-nowrap transition-colors"
                 }
               >
                 {link.label}
@@ -321,39 +326,20 @@ export function Navbar() {
             );
           })}
 
-          {loggedIn && (
-            <>
-              <Link
-                href="/dashboard/addresses"
-                onClick={() => setMobileOpen(false)}
-                className="block w-full text-left py-2 text-base font-medium text-farm-charcoal hover:text-farm-emerald"
-              >
-                Saved Addresses
-              </Link>
-              <Link
-                href="/dashboard/profile"
-                onClick={() => setMobileOpen(false)}
-                className="block w-full text-left py-2 text-base font-medium text-farm-charcoal hover:text-farm-emerald"
-              >
-                Profile &amp; Preferences
-              </Link>
-            </>
-          )}
-
           <div className="pt-3 border-t border-farm-border flex flex-col gap-2.5">
             {loggedIn ? (
               <>
                 <Link
                   href="/dashboard"
                   onClick={() => setMobileOpen(false)}
-                  className="w-full py-2.5 rounded-xl bg-farm-cta text-white font-semibold text-sm text-center"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center rounded-xl bg-farm-cta text-white font-semibold text-sm text-center"
                 >
-                  Open Subscriber Dashboard
+                  Open Dashboard
                 </Link>
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="w-full py-2.5 rounded-xl border border-farm-terracotta/40 text-farm-terracotta font-semibold text-sm text-center"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center rounded-xl border border-farm-terracotta/40 text-farm-terracotta font-semibold text-sm text-center cursor-pointer"
                 >
                   Sign Out
                 </button>

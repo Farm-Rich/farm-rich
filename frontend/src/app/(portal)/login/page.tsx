@@ -203,7 +203,7 @@ function LoginFormContent() {
               Farm Rich
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-farm-cream/65 font-semibold block mt-1">
-              Abuja Food Mart
+              Food Mart
             </span>
           </div>
         </Link>

@@ -41,7 +41,7 @@ export function Footer() {
                   Farm Rich Food Mart
                 </span>
                 <span className="text-[10px] uppercase tracking-[0.18em] text-farm-cream/65 font-semibold block mt-0.5">
-                  Abuja Scheduled Harvest
+                  Scheduled Harvest
                 </span>
               </div>
             </Link>
@@ -102,6 +102,14 @@ export function Footer() {
                   className="hover:text-white transition-colors"
                 >
                   Abuja Zones
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  className="hover:text-white transition-colors"
+                >
+                  Contact Us
                 </Link>
               </li>
             </ul>

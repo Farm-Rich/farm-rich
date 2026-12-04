@@ -122,7 +122,7 @@ function AdminLoginForm() {
               Farm Rich
             </span>
             <span className="text-xs text-farm-turmeric/90 font-medium block mt-1">
-              Abuja Operations Console
+              Operations Console
             </span>
           </div>
         </Link>

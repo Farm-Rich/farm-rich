@@ -335,7 +335,7 @@ export function DashboardShell({
                     Farm Rich
                   </span>
                   <span className="text-[11px] text-farm-turmeric/90 font-medium block mt-1">
-                    Abuja Harvest Portal
+                    Food Mart
                   </span>
                 </div>
               )}

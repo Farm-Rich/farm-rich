@@ -191,7 +191,7 @@ export function OrderConfirmationClient({
             <div className="flex items-start justify-between gap-4">
               <span className="text-farm-slate shrink-0">Merchant</span>
               <span className="font-bold text-farm-forest text-right">
-                Farm Rich Food Mart (Abuja)
+                Farm Rich Food Mart
               </span>
             </div>
 
